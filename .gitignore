@@ -1,0 +1,99 @@
+# ==========================
+# Dependencies
+# ==========================
+node_modules/
+vendor/
+
+# ==========================
+# Environment Variables
+# ==========================
+.env
+.env.*
+!.env.example
+
+# ==========================
+# Logs
+# ==========================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ==========================
+# Build Output
+# ==========================
+dist/
+build/
+out/
+coverage/
+
+# ==========================
+# Cache
+# ==========================
+.cache/
+.parcel-cache/
+.next/
+.nuxt/
+.svelte-kit/
+.vite/
+.eslintcache
+
+# ==========================
+# IDEs & Editors
+# ==========================
+.vscode/
+.idea/
+*.swp
+*.swo
+*.tmp
+
+# ==========================
+# Operating System Files
+# ==========================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==========================
+# Package Lock Files (Optional)
+# Uncomment if you don't want to track them
+# ==========================
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
+
+# ==========================
+# Runtime Files
+# ==========================
+*.pid
+*.seed
+*.pid.lock
+
+# ==========================
+# Archives
+# ==========================
+*.zip
+*.tar
+*.gz
+*.rar
+*.7z
+
+# ==========================
+# Temporary Files
+# ==========================
+tmp/
+temp/
+*.bak
+
+# ==========================
+# Firebase
+# ==========================
+.firebase/
+firebase-debug.log
+
+# ==========================
+# Miscellaneous
+# ==========================
+*.local

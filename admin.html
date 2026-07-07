@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Admin Panel</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f5f5f5; padding: 20px; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    h1 { color: #333; margin-bottom: 20px; }
+    .refresh-btn { 
+      background: #007bff; color: white; border: none; padding: 10px 20px; 
+      border-radius: 5px; cursor: pointer; margin-bottom: 20px;
+    }
+    .refresh-btn:hover { background: #0056b3; }
+    .order-card {
+      background: white; border-radius: 10px; padding: 20px; margin-bottom: 15px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .order-header { display: flex; justify-content: space-between; margin-bottom: 10px; }
+    .order-id { font-weight: bold; color: #007bff; }
+    .order-status { 
+      padding: 5px 10px; border-radius: 15px; font-size: 12px;
+      background: #e9ecef; color: #495057;
+    }
+    .order-status.pending { background: #fff3cd; color: #856404; }
+    .order-status.confirmed { background: #d4edda; color: #155724; }
+    .order-total { font-size: 18px; font-weight: bold; color: #28a745; margin: 10px 0; }
+    .order-items { background: #f8f9fa; padding: 10px; border-radius: 5px; }
+    .order-item { display: flex; justify-content: space-between; padding: 5px 0; }
+    .order-date { color: #666; font-size: 12px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>☕ Coffee Shop Orders</h1>
+    <button class="refresh-btn" onclick="loadOrders()">🔄 Refresh Orders</button>
+    <div id="ordersContainer"></div>
+  </div>
+
+  <script>
+    async function loadOrders() {
+      try {
+        const response = await fetch('/api/orders');
+        const orders = await response.json();
+        
+        const container = document.getElementById('ordersContainer');
+        
+        if (orders.length === 0) {
+          container.innerHTML = '<p style="text-align:center;color:#666;">No orders found.</p>';
+          return;
+        }
+        
+        container.innerHTML = orders.map(order => {
+          const items = JSON.parse(order.items);
+          return `
+            <div class="order-card">
+              <div class="order-header">
+                <span class="order-id">Order #${order.id}</span>
+                <span class="order-status ${order.status}">${order.status}</span>
+              </div>
+              <div class="order-items">
+                ${items.map(item => `
+                  <div class="order-item">
+                    <span>${item.name} x ${item.quantity}</span>
+                    <span>Rs. ${item.price * item.quantity}</span>
+                  </div>
+                `).join('')}
+              </div>
+              <div class="order-total">Total: Rs. ${order.total}</div>
+              <div class="order-date">📅 ${new Date(order.created_at).toLocaleString()}</div>
+            </div>
+          `;
+        }).reverse().join('');
+      } catch (error) {
+        console.error('Error loading orders:', error);
+        document.getElementById('ordersContainer').innerHTML = 
+          '<p style="color:red;text-align:center;">Error loading orders. Make sure the backend is running.</p>';
+      }
+    }
+    
+    loadOrders();
+    setInterval(loadOrders, 5000);
+  </script>
+</body>
+</html>
